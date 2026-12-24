@@ -1,701 +1,164 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Foz Atlântica — Oceanfront Residences, Foz do Douro, Porto</title>
-<meta name="description" content="Twenty-eight oceanfront residences in Foz do Douro, Porto. One to four bedrooms, west-facing over the Atlantic. Completion scheduled Q4 2027.">
-<meta property="og:title" content="Foz Atlântica — Oceanfront Residences, Porto">
-<meta property="og:description" content="Twenty-eight oceanfront residences in Foz do Douro, Porto. One to four bedrooms, west-facing over the Atlantic.">
-<meta property="og:image" content="assets/og.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foz Atlântica — Twenty-eight oceanfront residences, Foz do Douro, Porto</title>
+<meta name="description" content="Twenty-eight oceanfront residences in Foz do Douro, Porto. Choose a residence on the building and see its floor plan, area and price. Completion scheduled Q4 2027.">
 <meta name="theme-color" content="#21110B">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://iwqbszwucnhsfccfuzyr.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://iwqbszwucnhsfccfuzyr.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
+
+<meta property="og:title" content="Foz Atlântica — Oceanfront Residences, Porto">
+<meta property="og:description" content="Twenty-eight oceanfront residences in Foz do Douro, Porto. Choose a residence on the building.">
+<meta property="og:image" content="assets/og.jpg">
+
+<link rel="preload" as="image" href="assets/facade/facade.jpg?v=2">
 <link rel="stylesheet" href="css/fonts.css?v=8">
-<link rel="stylesheet" href="css/site.css?v=8">
-<!-- Must carry the same ?v= as FRAME_VERSION in js/site.js. Without it the
-     browser preloads one URL and the engine then requests another, so the
-     opening frame is fetched twice and the preload buys nothing. -->
-<link rel="preload" as="image" href="assets/frames/c1/0001.jpg?v=2">
+<link rel="stylesheet" href="css/picker.css?v=4">
 </head>
 <body>
 
 <nav class="skip-links" aria-label="Skip links">
-  <a href="#tour-text">Skip the film, read the tour</a>
-  <a href="#numbers">Skip to the figures</a>
-  <a href="#enquire">Skip to contact</a>
+  <a href="#pick">Skip to the residences</a>
+  <a href="#table">Skip to the full list</a>
 </nav>
 
-<!-- ══ FILM STAGE ══ -->
-<div class="stage">
-  <!-- Decorative: everything the film shows is written out in #tour-text. -->
-  <canvas id="film" aria-hidden="true"></canvas>
-  <div class="stage-scrim" id="scrim"></div>
-  <div class="stage-side" id="side"></div>
-  <div class="stage-vignette"></div>
-</div>
-
-<!-- ══ TOP BAR ══ -->
-<header class="topbar" id="topbar">
-  <a class="wordmark" href="#top">
-    <span class="wordmark-main">Foz Atlântica</span>
-    <span class="wordmark-sub">Foz do Douro · Porto</span>
-  </a>
-  <div class="topbar-right">
-    <span class="chapter-readout"><em id="chapNum">00</em>&thinsp;/&thinsp;07 <i id="chapName">The Arrival</i></span>
-    <a class="btn-ghost" href="#enquire">Register Interest</a>
-  </div>
-  <div class="scrollbar-line"><i id="scrollLine"></i></div>
+<header class="topbar">
+  <a class="wordmark" href="#top"><b>Foz Atlântica</b><span>Foz do Douro · Porto</span></a>
+  <nav>
+    <a href="#pick">Residences</a>
+    <a href="residence.html#enquire" class="btn-ghost">Register Interest</a>
+  </nav>
 </header>
 
-<!-- ══ CHAPTER RAIL ══ -->
-<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<main id="top">
 
-<!--
-  The visual tour lives on a canvas, and its captions appear and disappear
-  with scroll position — so for a screen reader almost none of it exists.
-  This is the same narrative as plain text, in order, read once.
-  The caption scenes below are therefore aria-hidden (they are pure
-  duplication); the gates keep their text, because it gives the button next
-  to it its meaning. If you edit the copy there, edit it here too.
--->
-<section class="sr-only" id="tour-text" tabindex="-1" aria-label="The tour, in text">
-  <h2>The tour</h2>
-  <p>A scroll-driven film moves through the building, from the roof terrace down
-    into a residence and out again over the Atlantic. Its seven chapters are:</p>
-
-  <h3>1. The arrival</h3>
-  <p>A residents' roof deck with a heated infinity pool, a sun terrace and two spa
-    baths, set forty metres back from the shoreline. All twenty-eight residences
-    face west; there are no north-facing units and no internal courtyards.</p>
-
-  <h3>2. The living floor</h3>
-  <p>Open-plan living and dining with 9.2 metres of west-facing glazing, wide-board
-    oak flooring and a stone fireplace. Sliding doors open the full width onto the
-    terrace. West-facing glazing brings direct sun into the living space from midday
-    until sunset.</p>
-
-  <h3>3. The kitchen</h3>
-  <p>Natural oak cabinetry, a honed marble island with integrated wine storage, and
-    fully integrated appliances throughout. Bedrooms are grouped behind a single
-    door, away from the living and entertaining space.</p>
-
-  <h3>4. The principal suite</h3>
-  <p>The principal bedroom opens onto a private terrace, with a walk-in dressing
-    room and an en-suite bathroom facing open water. Terraces run from 12 to 140
-    square metres; sliding walls retract fully into the structure.</p>
-
-  <h3>5. The principal bathroom</h3>
-  <p>Full-height Estremoz marble, a freestanding stone bath set into the window
-    line, and a walk-in rain shower behind low-iron glass. Hydronic underfloor
-    heating and mechanical ventilation with heat recovery throughout, targeting an
-    A2 energy certificate.</p>
-
-  <h3>6. Residents' amenities</h3>
-  <p>A residents' gym facing the sea, daytime concierge, secure underground parking
-    with one bay per residence, climate-controlled storage and private beach access.
-    The gym has cardio and resistance equipment, a stretch studio, and a treatment
-    room bookable through the concierge.</p>
-
-  <h3>7. The investment</h3>
-  <p>Pricing, unit mix, specification and the planning context follow below in the
-    main content of the page.</p>
-</section>
-
-<!-- ══ FIXED OVERLAY LAYER (chapters 1–6) ══ -->
-<div class="overlay" id="overlay">
-
-  <!-- HERO -->
-  <section class="scene scene-hero" id="s-hero">
-    <div class="hero-inner">
-      <p class="eyebrow reveal">Foz do Douro · Porto · Portugal</p>
-      <h1 class="display reveal">Foz Atlântica</h1>
-      <p class="lede reveal">Twenty-eight oceanfront residences in Foz do Douro, Porto's established
-        coastal district. One to four bedrooms, each facing west over the Atlantic. Fifteen minutes
-        from the city centre, thirty from Francisco Sá Carneiro airport.</p>
-      <div class="hero-actions reveal">
-        <button class="btn-play" id="startBtn" data-ch="1" disabled>
-          <span class="btn-play-label">Preparing the tour</span>
-          <span class="btn-play-meter"><i id="loadMeter"></i></span>
-        </button>
-        <a class="btn-quiet" href="#enquire">Pricing and availability</a>
+  <!-- ── 1. The building ──────────────────────────────────── -->
+  <section class="hero">
+    <!-- INVENTED — a generated illustration of a development that does not
+         exist. See the notice at the foot of the page. -->
+    <img class="hero-img" src="assets/facade/facade.jpg?v=2" width="2688" height="1520"
+         alt="The west elevation of Foz Atlântica seen from the beach in late afternoon: five storeys of pale limestone with deep recessed terraces and full-height glazing, standing above rocks and sand.">
+    <div class="hero-copy">
+      <p class="eyebrow">Foz do Douro · Porto · Portugal</p>
+      <h1>Foz Atlântica</h1>
+      <p>Twenty-eight residences on the Atlantic, every one facing west. Five floors,
+         one to four bedrooms, and a roof deck above them all. Choose a residence on
+         the building to see its plan, its outlook and what it costs.</p>
+      <div class="hero-actions">
+        <a class="btn-solid" href="#pick">Choose a residence</a>
+        <a class="btn-ghost" href="residence.html">Take the film tour</a>
       </div>
-      <!-- INVENTED — placeholder figures, replace with the real release data -->
-      <div class="hero-facts reveal">
-        <span><em>From</em> €685,000</span><span><em>Completion</em> Q4 2027</span><span><em>Residences</em> 28</span>
+      <div class="hero-figs">
+        <div><span>From</span><b>€685,000</b></div>
+        <div><span>Residences</span><b>28</b></div>
+        <div><span>Completion</span><b>Q4 2027</b></div>
       </div>
     </div>
-    <div class="scroll-hint"><span>or scroll</span><i></i></div>
   </section>
 
-  <!-- GATES + CAPTIONS -->
-  <section class="scene scene-cap" data-ch="1" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-left">
-      <p class="eyebrow">01 — The Arrival</p>
-      <h2 class="display-s">The roof terrace</h2>
-      <p>A residents' roof deck with a heated infinity pool, a sun terrace and two spa baths,
-        set forty metres back from the shoreline.</p>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="1" data-role="cap1" aria-hidden="true">
-    <div class="cap cap-right">
-      <h2 class="display-s">West-facing throughout</h2>
-      <p>All twenty-eight residences face west. There are no north-facing units and no
-        internal courtyards.</p>
-    </div>
-  </section>
-
-  <section class="scene scene-gate" data-ch="2">
-    <div class="gate">
-      <p class="eyebrow">02 — The Living Floor</p>
-      <h2 class="display-m">Nine metres of glass</h2>
-      <p class="gate-copy">Open-plan living and dining with 9.2 metres of west-facing glazing,
-        wide-board oak flooring and a stone fireplace. Sliding doors open the full width
-        onto the terrace.</p>
-      <button class="btn-play" data-ch="2"><span class="btn-play-label">Step inside</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="2" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-left">
-      <h2 class="display-s">Afternoon and evening light</h2>
-      <p>West-facing glazing brings direct sun into the living space from midday until sunset.</p>
-    </div>
-  </section>
-
-  <section class="scene scene-gate" data-ch="3">
-    <div class="gate">
-      <p class="eyebrow">03 — The Kitchen</p>
-      <h2 class="display-m">Oak cabinetry, marble islands</h2>
-      <p class="gate-copy">Natural oak cabinetry, a honed marble island with integrated wine
-        storage, and fully integrated appliances throughout.</p>
-      <button class="btn-play" data-ch="3"><span class="btn-play-label">See the kitchen</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="3" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-right">
-      <h2 class="display-s">A separate sleeping wing</h2>
-      <p>Bedrooms are grouped behind a single door, away from the living and entertaining space.</p>
-    </div>
-  </section>
-
-  <section class="scene scene-gate" data-ch="4">
-    <div class="gate">
-      <p class="eyebrow">04 — The Master Suite</p>
-      <h2 class="display-m">The principal suite</h2>
-      <p class="gate-copy">The principal bedroom opens onto a private terrace, with a walk-in
-        dressing room and an en-suite bathroom facing open water.</p>
-      <button class="btn-play" data-ch="4"><span class="btn-play-label">Enter the suite</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="4" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-left">
-      <h2 class="display-s">Terraces from 12 to 140 m²</h2>
-      <p>Sliding walls retract fully into the structure, so the terrace works as an extension
-        of the living space.</p>
-    </div>
-  </section>
-
-  <section class="scene scene-gate" data-ch="5">
-    <div class="gate">
-      <p class="eyebrow">05 — The Spa Bathroom</p>
-      <h2 class="display-m">The principal bathroom</h2>
-      <p class="gate-copy">Full-height Estremoz marble, a freestanding stone bath set into the
-        window line, and a walk-in rain shower behind low-iron glass.</p>
-      <button class="btn-play" data-ch="5"><span class="btn-play-label">See the bathroom</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="5" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-right">
-      <h2 class="display-s">Building services</h2>
-      <p>Hydronic underfloor heating and mechanical ventilation with heat recovery throughout.
-        Targeting an A2 energy certificate.</p>
-    </div>
-  </section>
-
-  <section class="scene scene-gate" data-ch="6">
-    <div class="gate">
-      <p class="eyebrow">06 — Wellness &amp; Amenities</p>
-      <h2 class="display-m">Residents' amenities</h2>
-      <p class="gate-copy">A residents' gym facing the sea, daytime concierge, secure underground
-        parking with one bay per residence, climate-controlled storage and private beach access.</p>
-      <button class="btn-play" data-ch="6"><span class="btn-play-label">See the amenities</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-  <section class="scene scene-cap" data-ch="6" data-role="cap0" aria-hidden="true">
-    <div class="cap cap-left">
-      <h2 class="display-s">The gym</h2>
-      <p>Cardio and resistance equipment, a stretch studio, and a treatment room bookable
-        through the concierge.</p>
-    </div>
-  </section>
-
-</div><!-- /overlay -->
-
-<!-- ══ SCROLL TRACK (spacers drive the film) ══ -->
-<div class="track" id="track" aria-hidden="true">
-  <div class="spacer" id="heroSpace"></div>
-  <div class="spacer" data-ch="1"></div>
-  <div class="spacer" data-ch="2"></div>
-  <div class="spacer" data-ch="3"></div>
-  <div class="spacer" data-ch="4"></div>
-  <div class="spacer" data-ch="5"></div>
-  <div class="spacer" data-ch="6"></div>
-</div>
-
-<!-- ══ FINALE — video 7, looping ══ -->
-<main class="finale" id="finale">
-
-  <section class="fin-gate" id="finGate">
-    <div class="gate">
-      <p class="eyebrow">07 — The Investment</p>
-      <h2 class="display-m">Pricing and availability</h2>
-      <p class="gate-copy">Unit mix, specification, payment schedule and the planning context
-        for this part of the Porto coastline.</p>
-      <button class="btn-play" data-ch="7"><span class="btn-play-label">See the details</span><span class="btn-play-meter"><i></i></span></button>
-    </div>
-  </section>
-
-  <div class="fin-body">
-
-    <section class="panel" id="numbers">
-      <p class="eyebrow center">Key figures</p>
-      <h2 class="display-m center">Pricing and programme</h2>
-      <!-- INVENTED — every figure in this block is placeholder data -->
-      <div class="stats">
-        <div class="stat"><em>€685,000</em><span>Entry price, one-bedroom</span></div>
-        <div class="stat"><em>28</em><span>Residences in the release</span></div>
-        <div class="stat"><em>1–4</em><span>Bedrooms per residence</span></div>
-        <div class="stat"><em>Q4 2027</em><span>Scheduled completion</span></div>
-      </div>
-      <p class="note center">Prices are indicative and subject to availability at the time of
-        reservation. Areas are approximate and measured to the current design. Please read the
-        notes at the foot of this page.</p>
-    </section>
-
-    <section class="panel" id="why">
-      <p class="eyebrow center">Location and context</p>
-      <div class="cards">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>Constrained supply</h3>
-          <p>Foz do Douro is bounded by protected shoreline and an established low-rise fabric.
-            New oceanfront consents in the district are granted rarely and in small numbers,
-            which limits the volume of comparable stock that can reach the market.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>Year-round demand</h3>
-          <p>Porto is not a seasonal market. Business travel, a large international student
-            population and a substantial remote-working base support occupancy outside the
-            summer months.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>Relative pricing</h3>
-          <p>Prime Porto continues to trade at a lower price per square metre than prime Lisbon,
-            and below comparable Atlantic frontage in Spain and south-west France.</p>
-        </article>
+  <!-- ── 2. Pick a residence ──────────────────────────────── -->
+  <section class="picker" id="pick">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Choose a residence</h2>
+        <p>Every apartment is marked on the building. Hover or tab to one to see its
+           facts; open it for the plan and the view. Floors run from one at the beach
+           to five at the roof deck.</p>
       </div>
 
-      <!-- Schematic, not survey-accurate. Replace with a real map or a site
-           plan when one exists; the legend below describes the keys used. -->
-      <div class="map-wrap">
-        <svg viewBox="0 0 900 540" role="img" aria-label="Schematic map: Foz Atlântica sits on the Atlantic coast at the mouth of the Douro, fifteen minutes from Porto city centre and thirty from the airport.">
-          <defs>
-            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#532C1B" stop-opacity=".55"/>
-              <stop offset="100%" stop-color="#532C1B" stop-opacity=".12"/>
-            </linearGradient>
-          </defs>
+      <div class="picker-grid">
+        <div>
+          <div class="stage">
+            <svg id="plate" viewBox="0 0 2688 1520" preserveAspectRatio="xMidYMid meet"
+                 role="group" aria-label="The building, with each residence marked">
+              <image href="assets/facade/facade.jpg?v=2" x="0" y="0" width="2688" height="1520"></image>
+              <g id="washes" aria-hidden="true"></g>
+              <line id="leader" class="leader" x1="0" y1="0" x2="0" y2="0"></line>
+              <g id="shapes"></g>
+            </svg>
+          </div>
 
-          <!-- Atlantic -->
-          <path d="M0 0 H300 C280 120 272 240 286 360 C294 430 300 480 296 540 H0 Z" fill="url(#sea)"/>
-          <text x="92" y="268" fill="rgba(246,228,216,.34)" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-style="italic" letter-spacing="3">Atlantic Ocean</text>
-
-          <!-- coastline -->
-          <path d="M300 0 C280 120 272 240 286 360 C294 430 300 480 296 540" fill="none" stroke="rgba(246,228,216,.42)" stroke-width="1.6"/>
-
-          <!-- Douro, meeting the sea at the lower left -->
-          <path d="M296 452 C400 436 520 462 640 430 C740 404 820 418 900 400" fill="none" stroke="#532C1B" stroke-opacity=".75" stroke-width="17" stroke-linecap="round"/>
-          <path d="M296 452 C400 436 520 462 640 430 C740 404 820 418 900 400" fill="none" stroke="rgba(246,228,216,.22)" stroke-width="1"/>
-          <text x="568" y="486" fill="rgba(246,228,216,.42)" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-style="italic" letter-spacing="2">Rio Douro</text>
-
-          <!-- built fabric, suggested only -->
-          <g stroke="rgba(246,228,216,.11)" stroke-width="1" fill="none">
-            <path d="M320 60 H900 M320 140 H900 M320 220 H900 M320 300 H900 M330 380 H900"/>
-            <path d="M400 0 V424 M490 0 V440 M580 0 V452 M670 0 V436 M760 0 V420 M850 0 V412"/>
-          </g>
-
-          <!-- site -->
-          <circle cx="330" cy="206" r="26" fill="none" stroke="var(--flame, #FE4D03)" stroke-opacity=".4" stroke-width="1.4"/>
-          <circle cx="330" cy="206" r="14" fill="none" stroke="var(--flame, #FE4D03)" stroke-opacity=".7" stroke-width="1.4"/>
-          <circle cx="330" cy="206" r="6.5" fill="#FE4D03"/>
-          <text x="372" y="200" fill="#F6E4D8" font-family="Inter, Helvetica, sans-serif" font-size="17" font-weight="500">Foz Atlântica</text>
-          <text x="372" y="222" fill="rgba(246,228,216,.55)" font-family="Inter, Helvetica, sans-serif" font-size="12" letter-spacing="2.4">FOZ DO DOURO</text>
-
-          <!-- city centre -->
-          <circle cx="726" cy="300" r="5" fill="rgba(246,228,216,.8)"/>
-          <path d="M344 212 C470 250 600 282 718 298" fill="none" stroke="rgba(246,228,216,.3)" stroke-width="1.2" stroke-dasharray="5 6"/>
-          <text x="748" y="296" fill="rgba(246,228,216,.82)" font-family="Inter, Helvetica, sans-serif" font-size="14">Porto city centre</text>
-          <text x="748" y="317" fill="#FE4D03" font-family="Inter, Helvetica, sans-serif" font-size="12" letter-spacing="1.6">15 MIN</text>
-
-          <!-- airport -->
-          <circle cx="648" cy="74" r="5" fill="rgba(246,228,216,.45)"/>
-          <path d="M340 190 C440 140 540 100 640 78" fill="none" stroke="rgba(246,228,216,.22)" stroke-width="1.2" stroke-dasharray="5 6"/>
-          <text x="670" y="70" fill="rgba(246,228,216,.7)" font-family="Inter, Helvetica, sans-serif" font-size="14">Francisco Sá Carneiro</text>
-          <text x="670" y="91" fill="#FE4D03" font-family="Inter, Helvetica, sans-serif" font-size="12" letter-spacing="1.6">30 MIN</text>
-
-          <!-- orientation -->
-          <g transform="translate(830,486)">
-            <circle r="26" fill="none" stroke="rgba(246,228,216,.2)" stroke-width="1"/>
-            <path d="M0 -19 L5 0 L0 19 L-5 0 Z" fill="rgba(246,228,216,.62)"/>
-            <text x="0" y="-28" text-anchor="middle" fill="rgba(246,228,216,.62)" font-family="Inter, Helvetica, sans-serif" font-size="11" letter-spacing="1.5">N</text>
-          </g>
-        </svg>
-        <div class="map-legend">
-          <div><i class="k-site"></i>Foz Atlântica — the site</div>
-          <div><i class="k-city"></i>Porto city centre, 15 minutes by car</div>
-          <div><i class="k-air"></i>Francisco Sá Carneiro airport, 30 minutes</div>
+          <!-- Floor bands are far too thin to tap on a phone, so the floors are
+               also buttons. They drive the same selection. -->
+          <div class="floors" id="floors" role="group" aria-label="Jump to a floor"></div>
         </div>
-      </div>
-    </section>
 
-    <section class="panel" id="residences">
-      <p class="eyebrow center">The release</p>
-      <h2 class="display-m center">Twenty-eight residences</h2>
-      <!-- INVENTED — the entire unit mix, availability and price list is placeholder data -->
-      <div class="table-wrap">
-        <table class="units">
+        <aside class="card" id="card" aria-live="polite">
+          <p class="empty">Pick a residence on the building, or use the floor buttons
+             below it. The full list is further down the page.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. The whole release, as a list ──────────────────── -->
+  <section class="listing" id="table">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>All twenty-eight</h2>
+        <p>The same residences as a list, for anyone who would rather read than point.</p>
+      </div>
+
+      <div class="filters">
+        <label for="f-type">Type</label>
+        <select id="f-type"><option value="">All types</option></select>
+        <label for="f-beds">Bedrooms</label>
+        <select id="f-beds"><option value="">Any</option></select>
+        <label for="f-floor">Floor</label>
+        <select id="f-floor"><option value="">Any</option></select>
+        <label for="f-status">Status</label>
+        <select id="f-status">
+          <option value="">Any</option>
+          <option value="available">Available</option>
+          <option value="reserved">Reserved</option>
+          <option value="sold">Sold</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <caption class="sr-only">Every residence, with type, floor, area, outdoor area, status and price</caption>
           <thead>
-            <tr><th>Type</th><th>Layout</th><th>Interior</th><th>Terrace</th><th>Available</th><th>From</th></tr>
+            <tr>
+              <th scope="col">Residence</th><th scope="col">Type</th><th scope="col">Floor</th>
+              <th scope="col">Interior</th><th scope="col">Terrace</th>
+              <th scope="col">Status</th><th scope="col">Price</th><th scope="col"><span class="sr-only">Open</span></th>
+            </tr>
           </thead>
-          <tbody>
-            <tr><td>T1</td><td>1 bed · 1 bath</td><td>68–74 m²</td><td>12–16 m²</td><td>6 of 8</td><td>€685,000</td></tr>
-            <tr><td>T2</td><td>2 bed · 2 bath</td><td>96–112 m²</td><td>18–24 m²</td><td>9 of 12</td><td>€945,000</td></tr>
-            <tr><td>T3</td><td>3 bed · 3 bath</td><td>138–156 m²</td><td>28–36 m²</td><td>4 of 6</td><td>€1,340,000</td></tr>
-            <tr class="row-hero"><td>Penthouse</td><td>4 bed · 4 bath</td><td>212–248 m²</td><td>96–140 m²</td><td>2 of 2</td><td>€2,480,000</td></tr>
-          </tbody>
+          <tbody id="rows"></tbody>
         </table>
       </div>
-      <div class="terms">
-        <div><em>Payment</em><span>10% on reservation · 20% on contract · 70% on completion</span></div>
-        <div><em>Tenure</em><span>Freehold. Open to non-resident and corporate buyers.</span></div>
-        <div><em>Included</em><span>Fitted kitchen, wardrobes, climate control and one parking bay per residence.</span></div>
-        <div><em>Management</em><span>Optional rental-management programme, with a furnishing package available.</span></div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="plans">
-      <p class="eyebrow center">Floor plans</p>
-      <h2 class="display-m center">Four layouts</h2>
-
-      <!-- INVENTED — these are schematic layouts drawn to match the unit table
-           above, not architectural drawings. To swap in real plans, replace the
-           <svg> inside each .plan-figure with <img src="assets/plans/t1.png"
-           alt="T1 floor plan"> and update the room list beside it. -->
-      <div class="plan-tabs" role="tablist" aria-label="Floor plan types">
-        <button class="plan-tab" role="tab" id="tab-t1" aria-controls="panel-t1" aria-selected="true">T1</button>
-        <button class="plan-tab" role="tab" id="tab-t2" aria-controls="panel-t2" aria-selected="false">T2</button>
-        <button class="plan-tab" role="tab" id="tab-t3" aria-controls="panel-t3" aria-selected="false">T3</button>
-        <button class="plan-tab" role="tab" id="tab-pt" aria-controls="panel-pt" aria-selected="false">Penthouse</button>
-      </div>
-
-      <!-- ── T1 ── -->
-      <div class="plan-panel" id="panel-t1" role="tabpanel" aria-labelledby="tab-t1">
-        <div class="plan-grid">
-          <div class="plan-figure">
-            <svg viewBox="0 0 880 560" role="img" aria-label="T1 schematic plan: terrace, open living and kitchen, hall, one bedroom and a bathroom.">
-              <text class="oc" x="34" y="300" transform="rotate(-90 34 300)">Atlantic · west</text>
-              <g class="terrace"><rect x="60" y="70" width="140" height="420" rx="2"/></g>
-              <text x="130" y="274">TERRACE</text><text class="a" x="130" y="294">14 m²</text>
-              <g class="rm"><rect x="200" y="70" width="320" height="420"/></g>
-              <text x="360" y="266">LIVING · DINING</text><text x="360" y="286">KITCHEN</text><text class="a" x="360" y="308">32 m²</text>
-              <g class="rm"><rect x="520" y="70" width="80" height="420"/></g>
-              <text x="560" y="276">HALL</text><text class="a" x="560" y="296">6 m²</text>
-              <g class="rm"><rect x="600" y="70" width="220" height="250"/></g>
-              <text x="710" y="188">BEDROOM</text><text class="a" x="710" y="208">16 m²</text>
-              <g class="rm"><rect x="600" y="320" width="220" height="170"/></g>
-              <text x="710" y="398">BATHROOM</text><text class="a" x="710" y="418">5 m²</text>
-              <path d="M856 280 L820 280 M830 270 L820 280 L830 290" fill="none" stroke="rgba(246,228,216,.5)" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <div class="plan-meta">
-            <h3>T1</h3>
-            <p class="plan-sub">One bedroom · one bathroom</p>
-            <ul class="plan-rooms">
-              <li><span>Living, dining and kitchen</span><span>32 m²</span></li>
-              <li><span>Bedroom</span><span>16 m²</span></li>
-              <li><span>Bathroom</span><span>5 m²</span></li>
-              <li><span>Hall and storage</span><span>6 m²</span></li>
-              <li><span>Terrace, west-facing</span><span>14 m²</span></li>
-              <li class="is-total"><span>Interior, this layout</span><span>71 m²</span></li>
-            </ul>
-            <p class="plan-note">Eight T1 residences in the release, 68–74 m² interior.
-              Plans are schematic and indicative only.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── T2 ── -->
-      <div class="plan-panel" id="panel-t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
-        <div class="plan-grid">
-          <div class="plan-figure">
-            <svg viewBox="0 0 880 560" role="img" aria-label="T2 schematic plan: terrace, open living and kitchen, hall, principal bedroom with en-suite, second bedroom and a bathroom.">
-              <text class="oc" x="34" y="300" transform="rotate(-90 34 300)">Atlantic · west</text>
-              <g class="terrace"><rect x="60" y="70" width="145" height="420" rx="2"/></g>
-              <text x="132" y="274">TERRACE</text><text class="a" x="132" y="294">21 m²</text>
-              <g class="rm"><rect x="205" y="70" width="315" height="420"/></g>
-              <text x="362" y="266">LIVING · DINING</text><text x="362" y="286">KITCHEN</text><text class="a" x="362" y="308">42 m²</text>
-              <g class="rm"><rect x="520" y="70" width="70" height="420"/></g>
-              <text x="555" y="276">HALL</text><text class="a" x="555" y="296">10 m²</text>
-              <g class="rm"><rect x="590" y="70" width="230" height="170"/></g>
-              <text x="705" y="148">PRINCIPAL</text><text class="a" x="705" y="168">19 m²</text>
-              <g class="rm"><rect x="590" y="240" width="115" height="110"/></g>
-              <text x="647" y="290">EN-SUITE</text><text class="a" x="647" y="310">6 m²</text>
-              <g class="rm"><rect x="705" y="240" width="115" height="110"/></g>
-              <text x="762" y="290">BATH</text><text class="a" x="762" y="310">5 m²</text>
-              <g class="rm"><rect x="590" y="350" width="230" height="140"/></g>
-              <text x="705" y="413">BEDROOM 2</text><text class="a" x="705" y="433">14 m²</text>
-              <path d="M856 280 L820 280 M830 270 L820 280 L830 290" fill="none" stroke="rgba(246,228,216,.5)" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <div class="plan-meta">
-            <h3>T2</h3>
-            <p class="plan-sub">Two bedrooms · two bathrooms</p>
-            <ul class="plan-rooms">
-              <li><span>Living, dining and kitchen</span><span>42 m²</span></li>
-              <li><span>Principal bedroom</span><span>19 m²</span></li>
-              <li><span>Principal en-suite</span><span>6 m²</span></li>
-              <li><span>Bedroom 2</span><span>14 m²</span></li>
-              <li><span>Second bathroom</span><span>5 m²</span></li>
-              <li><span>Hall and storage</span><span>10 m²</span></li>
-              <li><span>Terrace, west-facing</span><span>21 m²</span></li>
-              <li class="is-total"><span>Interior, this layout</span><span>104 m²</span></li>
-            </ul>
-            <p class="plan-note">Twelve T2 residences in the release, 96–112 m² interior.
-              Plans are schematic and indicative only.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── T3 ── -->
-      <div class="plan-panel" id="panel-t3" role="tabpanel" aria-labelledby="tab-t3" hidden>
-        <div class="plan-grid">
-          <div class="plan-figure">
-            <svg viewBox="0 0 1000 560" role="img" aria-label="T3 schematic plan: terrace, living and dining, separate kitchen, hall, principal suite with dressing room and en-suite, two further bedrooms, bathroom and a cloakroom.">
-              <text class="oc" x="28" y="300" transform="rotate(-90 28 300)">Atlantic · west</text>
-              <g class="terrace"><rect x="50" y="70" width="150" height="420" rx="2"/></g>
-              <text x="125" y="274">TERRACE</text><text class="a" x="125" y="294">32 m²</text>
-              <g class="rm"><rect x="200" y="70" width="270" height="260"/></g>
-              <text x="335" y="192">LIVING · DINING</text><text class="a" x="335" y="212">46 m²</text>
-              <g class="rm"><rect x="200" y="330" width="270" height="160"/></g>
-              <text x="335" y="402">KITCHEN</text><text class="a" x="335" y="422">16 m²</text>
-              <g class="rm"><rect x="470" y="70" width="75" height="420"/></g>
-              <text x="507" y="276">HALL</text><text class="a" x="507" y="296">11 m²</text>
-              <g class="rm"><rect x="545" y="70" width="215" height="180"/></g>
-              <text x="652" y="152">PRINCIPAL</text><text class="a" x="652" y="172">22 m²</text>
-              <g class="rm"><rect x="760" y="70" width="190" height="90"/></g>
-              <text x="855" y="110">DRESSING</text><text class="a" x="855" y="130">6 m²</text>
-              <g class="rm"><rect x="760" y="160" width="190" height="90"/></g>
-              <text x="855" y="200">EN-SUITE</text><text class="a" x="855" y="220">8 m²</text>
-              <g class="rm"><rect x="545" y="250" width="205" height="130"/></g>
-              <text x="647" y="308">BEDROOM 2</text><text class="a" x="647" y="328">15 m²</text>
-              <g class="rm"><rect x="750" y="250" width="200" height="130"/></g>
-              <text x="850" y="308">BATHROOM</text><text class="a" x="850" y="328">6 m²</text>
-              <g class="rm"><rect x="545" y="380" width="205" height="110"/></g>
-              <text x="647" y="428">BEDROOM 3</text><text class="a" x="647" y="448">14 m²</text>
-              <g class="rm"><rect x="750" y="380" width="200" height="110"/></g>
-              <text x="850" y="428">WC</text><text class="a" x="850" y="448">3 m²</text>
-              <path d="M984 280 L950 280 M960 270 L950 280 L960 290" fill="none" stroke="rgba(246,228,216,.5)" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <div class="plan-meta">
-            <h3>T3</h3>
-            <p class="plan-sub">Three bedrooms · three bathrooms</p>
-            <ul class="plan-rooms">
-              <li><span>Living and dining</span><span>46 m²</span></li>
-              <li><span>Kitchen</span><span>16 m²</span></li>
-              <li><span>Principal bedroom</span><span>22 m²</span></li>
-              <li><span>Dressing room</span><span>6 m²</span></li>
-              <li><span>Principal en-suite</span><span>8 m²</span></li>
-              <li><span>Bedroom 2</span><span>15 m²</span></li>
-              <li><span>Bedroom 3</span><span>14 m²</span></li>
-              <li><span>Bathroom and cloakroom</span><span>9 m²</span></li>
-              <li><span>Hall and storage</span><span>11 m²</span></li>
-              <li><span>Terrace, west-facing</span><span>32 m²</span></li>
-              <li class="is-total"><span>Interior, this layout</span><span>147 m²</span></li>
-            </ul>
-            <p class="plan-note">Six T3 residences in the release, 138–156 m² interior.
-              Plans are schematic and indicative only.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Penthouse ── -->
-      <div class="plan-panel" id="panel-pt" role="tabpanel" aria-labelledby="tab-pt" hidden>
-        <div class="plan-grid">
-          <div class="plan-figure">
-            <svg viewBox="0 0 1000 600" role="img" aria-label="Penthouse schematic plan: wraparound terrace, living and dining, kitchen, study, principal suite with dressing room and en-suite, and three further bedrooms.">
-              <text class="oc" x="26" y="300" transform="rotate(-90 26 300)">Atlantic · west</text>
-              <g class="terrace"><rect x="40" y="60" width="150" height="480" rx="2"/></g>
-              <g class="terrace"><rect x="190" y="440" width="770" height="100" rx="2"/></g>
-              <text x="115" y="292">TERRACE</text><text class="a" x="115" y="312">118 m²</text>
-              <text x="575" y="496">WRAPAROUND TERRACE</text>
-              <g class="rm"><rect x="190" y="60" width="310" height="230"/></g>
-              <text x="345" y="167">LIVING · DINING</text><text class="a" x="345" y="187">58 m²</text>
-              <g class="rm"><rect x="190" y="290" width="230" height="150"/></g>
-              <text x="305" y="357">KITCHEN</text><text class="a" x="305" y="377">22 m²</text>
-              <g class="rm"><rect x="420" y="290" width="80" height="150"/></g>
-              <text x="460" y="357">STUDY</text><text class="a" x="460" y="377">9 m²</text>
-              <g class="rm"><rect x="500" y="60" width="70" height="380"/></g>
-              <text x="535" y="242">HALL</text><text class="a" x="535" y="262">16 m²</text>
-              <g class="rm"><rect x="570" y="60" width="230" height="170"/></g>
-              <text x="685" y="138">PRINCIPAL</text><text class="a" x="685" y="158">28 m²</text>
-              <g class="rm"><rect x="800" y="60" width="160" height="85"/></g>
-              <text x="880" y="98">DRESSING</text><text class="a" x="880" y="118">9 m²</text>
-              <g class="rm"><rect x="800" y="145" width="160" height="85"/></g>
-              <text x="880" y="183">EN-SUITE</text><text class="a" x="880" y="203">12 m²</text>
-              <g class="rm"><rect x="570" y="230" width="190" height="110"/></g>
-              <text x="665" y="278">BEDROOM 2</text><text class="a" x="665" y="298">18 m²</text>
-              <g class="rm"><rect x="760" y="230" width="200" height="110"/></g>
-              <text x="860" y="278">EN-SUITE 2</text><text class="a" x="860" y="298">6 m²</text>
-              <g class="rm"><rect x="570" y="340" width="190" height="100"/></g>
-              <text x="665" y="383">BEDROOM 3</text><text class="a" x="665" y="403">16 m²</text>
-              <g class="rm"><rect x="760" y="340" width="200" height="100"/></g>
-              <text x="860" y="383">BEDROOM 4</text><text class="a" x="860" y="403">15 m²</text>
-              <path d="M984 250 L960 250 M970 240 L960 250 L970 260" fill="none" stroke="rgba(246,228,216,.5)" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <div class="plan-meta">
-            <h3>Penthouse</h3>
-            <p class="plan-sub">Four bedrooms · four bathrooms</p>
-            <ul class="plan-rooms">
-              <li><span>Living and dining</span><span>58 m²</span></li>
-              <li><span>Kitchen</span><span>22 m²</span></li>
-              <li><span>Study</span><span>9 m²</span></li>
-              <li><span>Principal bedroom</span><span>28 m²</span></li>
-              <li><span>Dressing room</span><span>9 m²</span></li>
-              <li><span>Principal en-suite</span><span>12 m²</span></li>
-              <li><span>Bedroom 2 with en-suite</span><span>24 m²</span></li>
-              <li><span>Bedrooms 3 and 4</span><span>31 m²</span></li>
-              <li><span>Bathrooms and cloakroom</span><span>21 m²</span></li>
-              <li><span>Hall and storage</span><span>16 m²</span></li>
-              <li><span>Wraparound terrace</span><span>118 m²</span></li>
-              <li class="is-total"><span>Interior, this layout</span><span>230 m²</span></li>
-            </ul>
-            <p class="plan-note">Two penthouses, 212–248 m² interior, each with terraces
-              on three sides. Plans are schematic and indicative only.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel panel-cta" id="enquire">
-      <div class="cta-grid">
-        <div class="cta-copy">
-          <p class="eyebrow">Register interest</p>
-          <h2 class="display-m">Request the brochure</h2>
-          <p>Floor plans, the full price list, the specification schedule, estimated running costs
-            and the rental-management terms, sent as a single PDF — usually within one working day.</p>
-          <ul class="tick">
-            <li>Complete availability and pricing by unit</li>
-            <li>Floor plans and specification schedule</li>
-            <li>Construction programme and payment schedule</li>
-            <li>Private viewing, in Porto or by video</li>
-          </ul>
-        </div>
-        <form class="cta-form" id="enquiryForm" novalidate>
-          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="formNote"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="formNote"></div>
-          <div class="field"><label for="f-phone">Phone <i>(optional)</i></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-intent">I would like to</label>
-            <select id="f-intent" name="intent">
-              <option>Receive the brochure</option>
-              <option>Schedule a viewing</option>
-              <option>Both</option>
-            </select>
-          </div>
-          <div class="field"><label for="f-budget">Budget</label>
-            <select id="f-budget" name="budget">
-              <option value="">Select a range</option>
-              <option>€650,000 – €950,000</option>
-              <option>€950,000 – €1,400,000</option>
-              <option>€1,400,000 – €2,500,000</option>
-              <option>€2,500,000 +</option>
-            </select>
-          </div>
-          <div class="field"><label for="f-msg">Anything we should know <i>(optional)</i></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-          <button class="btn-solid" type="submit">Request brochure</button>
-          <p class="form-note" id="formNote" role="status" aria-live="polite">We respond to every enquiry directly.</p>
-        </form>
-      </div>
-    </section>
-
-    <!--
-      ═══════════════════════════════════════════════════════════════
-      PLACEHOLDER — supply before this site is shown to anyone
-      ═══════════════════════════════════════════════════════════════
-      · Phone number and contact email (footer + form confirmation)
-      · Estate-agency licence number (AMI) and tourism registration (RNT)
-      · Confirmed street address, developer name, architect name
-      · Real prices, unit mix, availability and completion date
-        (search this file for "INVENTED" — three blocks)
-      · Verify the specification claims: 9.2 m of glazing, Estremoz marble,
-        A2 energy target, 12–140 m² terrace range, one parking bay per unit
-      · Verify the distances: 15 min to the city centre, 30 min to the airport
-      · The enquiry form now writes to Supabase and the submissions are read
-        at /admin/. Before a real launch: decide who may hold that data and
-        for how long, say so in a privacy notice, and add a consent checkbox
-        to the form — none of that is in place yet.
-      ═══════════════════════════════════════════════════════════════
-    -->
-
-    <footer class="site-foot">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <span class="wordmark-main">Foz Atlântica</span>
-          <span class="wordmark-sub">Avenida do Brasil, Foz do Douro, 4150&#8209;003 Porto</span>
-        </div>
-        <div class="foot-contact">
-          <a href="tel:+351000000000">+351 000 000 000</a>
-          <a href="mailto:info@fozatlantica.pt">info@fozatlantica.pt</a>
-          <span>Licence AMI 00000</span>
-        </div>
-        <div class="foot-links">
-          <a href="#numbers">Figures</a><a href="#why">Location</a><a href="#residences">Residences</a><a href="#enquire">Contact</a>
-          <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener noreferrer">Complaints Book</a>
-        </div>
-      </div>
-      <p class="disclaimer">
-        Illustrative marketing material. All imagery is computer-generated and indicative of design
-        intent; finishes, layouts, landscaping and views are subject to change. Prices, areas,
-        availability and the completion date are indicative, are not a forecast or a guarantee, and
-        do not constitute an offer, a contract or investment advice. Property values and rental
-        income can fall as well as rise. Portuguese residential property acquisitions are not an
-        eligible route under Portugal's residence-by-investment programme. Prospective purchasers
-        should take independent legal, tax and financial advice before committing.
-      </p>
-      <p class="colophon">© 2026 Foz Atlântica</p>
-    </footer>
-
-    <!-- ══ DEMONSTRATION NOTICE ══ -->
-    <aside class="demo-notice" role="note" aria-label="Demonstration notice">
-      <div class="demo-notice-inner">
-        <span class="demo-badge">Demonstration site</span>
-        <p><strong>Foz Atlântica is not a real development.</strong> This page was built to
-          demonstrate a scroll-driven presentation format. The project, the company, the
-          address, the licence number and every price, area, availability figure and date
-          shown here are invented. All imagery is computer-generated. Nothing on this page
-          is an offer or an invitation to invest. The enquiry form does work — it stores
-          what you send in a private database so the format can be demonstrated
-          end to end — so please do not submit details you would not want kept.</p>
-      </div>
-    </aside>
-
-  </div><!-- /fin-body -->
 </main>
 
-<script src="js/backend.js?v=8"></script>
-<script src="js/site.js?v=8"></script>
+<footer class="foot">
+  <div class="wrap">
+    <span>Foz Atlântica · Foz do Douro, Porto</span>
+    <a href="residence.html">Film tour</a>
+    <a href="residence.html#numbers">Figures</a>
+    <a href="residence.html#enquire">Contact</a>
+  </div>
+</footer>
+
+<aside class="demo-notice" role="note" aria-label="Demonstration notice">
+  <div class="wrap">
+    <span class="demo-badge">Demonstration site</span>
+    <p><strong>Foz Atlântica is not a real development.</strong> The building, the company
+      and every price, area, availability figure and date here are invented, and the
+      elevation above is a generated illustration, not a photograph of anything.
+      Nothing on this page is an offer or an invitation to invest. The enquiry form on
+      the residence page does work — it stores what you send in a private database so
+      the format can be demonstrated end to end — so please do not submit details you
+      would not want kept.</p>
+  </div>
+</aside>
+
+<script src="js/units.js?v=2"></script>
+<script src="js/picker.js?v=2"></script>
 </body>
 </html>

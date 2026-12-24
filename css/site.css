@@ -678,3 +678,21 @@ body.ready .scene-hero .reveal:nth-child(2){ transition-delay:.28s; }
 body.ready .scene-hero .reveal:nth-child(3){ transition-delay:.42s; }
 body.ready .scene-hero .reveal:nth-child(4){ transition-delay:.56s; }
 body.ready .scene-hero .reveal:nth-child(5){ transition-delay:.70s; }
+
+/* ── Arrived from the building picker ──────────────────────
+   A quiet strip under the top bar naming the residence you
+   came from, with the way back. It sits above the film, so it
+   is kept to one line and the same wash as the bar itself. */
+.from-unit{
+  position:fixed; top:60px; left:0; right:0; z-index:55;
+  display:flex; gap:18px; align-items:center;
+  padding:9px var(--pad);
+  background:rgba(33,17,11,.78);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(246,228,216,.1);
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+}
+.from-unit a{ color:var(--flame); text-decoration:none; }
+.from-unit a:hover{ text-decoration:underline; }
+.from-unit span{ color:rgba(246,228,216,.66); }
+@media (max-width:600px){ .from-unit{ top:54px; font-size:10px; gap:12px; } }

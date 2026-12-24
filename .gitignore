@@ -11,3 +11,7 @@
 # originals. The site never loads them — it runs on assets/frames/ — so
 # nothing breaks by their absence. Back them up yourself; git will not.
 *.mp4
+
+# Facade renders at full size. The site serves assets/facade/facade.jpg; these
+# are the masters behind it, the same decision as the video masters above.
+assets/facade/facade-*.png

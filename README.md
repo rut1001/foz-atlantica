@@ -33,6 +33,58 @@ loads them — it runs entirely on `assets/frames/`. They are listed in
 They were purged from the history as well, not merely deleted going forward.
 Keep your own backup of them; git is not holding one for you.
 
+## The three stages
+
+```
+index.html        the building, and the 28 residences on it
+unit.html?unit=…  one residence: facts, where it sits, what the film does and does not show
+residence.html    the scroll-driven film, the figures, the plans and the enquiry form
+```
+
+`residence.html` is the original single page, unchanged except that it now reads
+`?unit=` and `?type=` from the address: it shows a strip naming the residence you
+came from, opens the matching floor-plan tab, and seeds the enquiry message.
+
+### Why only some residences open the film
+
+There is footage of **one** apartment. Mapping it onto all twenty-eight would mean
+showing a four-bedroom film to someone who clicked a one-bedroom. So the film is
+declared to be a **T3**, in `filmType` in `js/units.js`, and only the six T3
+residences open it. The other twenty-two open `unit.html`, which says in as many
+words that the film follows a T3 and that the plan is not theirs.
+
+Change `filmType` and the routing follows; nothing else needs touching.
+
+### The picker
+
+`js/units.js` holds all twenty-eight, each with a polygon in the original pixels of
+the facade render. Image and shapes are in one SVG with the image's own viewBox, so
+they cannot drift apart however the page is sized.
+
+**The grid under those polygons was measured, not drawn by eye.** Four stone piers
+were found as brightness peaks along two mid-floor bands; the remaining five come
+from a projective series fitted to those four, which reproduces all four within
+three pixels. The floor slabs are not horizontal — the camera is slightly off-axis —
+so every y is a function of x. The first attempt used flat lines and the overlay
+check showed them walking off the slabs across the facade.
+
+Behaviour worth keeping: a 200ms delay before the card switches, so moving the
+pointer towards the card does not drag the selection through every unit on the way;
+the card sits beside the building and never over it; a taken residence offers the
+nearest available ones of its type instead of being a dead end; status is text as
+well as colour; floors are also buttons, because a floor band is far too thin to tap.
+
+### Changing a residence
+
+Everything is data. To mark 2D reserved, edit that unit's `status` in `js/units.js`
+— nothing in the markup names a residence. The totals there match the type table on
+`residence.html` exactly (6 of 8 T1, 9 of 12 T2, 4 of 6 T3, 2 of 2 PH); if you change
+one, change the other.
+
+**The facade is a generated illustration** of a building that does not exist, and the
+per-unit areas, prices and availability are invented like every other figure here.
+The page says so at the foot.
+
 ## How the tour works
 
 | Screen | Sequence | Behaviour |

@@ -1,0 +1,304 @@
+/* ============================================================
+   Foz Atlântica — exterior and residence picker
+   ------------------------------------------------------------
+   Its own stylesheet. site.css is built around a full-bleed
+   canvas film and none of it applies to a building elevation
+   with 28 clickable shapes. The palette tokens are repeated so
+   the two pages read as one project.
+   ============================================================ */
+
+:root{
+  --ink:       #21110B;
+  --ink-soft:  #341C11;
+  --ink-line:  #532C1B;
+  --edge:      #A35735;
+  --clay:      #693822;
+
+  --bone:      #F6E4D8;
+  --sand:      #DFBBA0;
+  --sand-dim:  #C48B67;
+
+  --flame:     #FE4D03;
+  --flame-lo:  #E24301;
+  --on-flame:  #1A0A03;
+  --alert:     #FF9478;
+
+  --shell: min(1320px, 92vw);
+  --pad:   clamp(20px, 4vw, 56px);
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ease:  cubic-bezier(.22,.61,.36,1);
+}
+
+*{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+:focus-visible{ outline:2px solid var(--flame); outline-offset:3px; }
+
+.skip-links a{
+  position:fixed; top:-60px; left:12px; z-index:200;
+  background:var(--flame); color:var(--on-flame);
+  padding:10px 18px; border-radius:2px; font-size:13px; text-decoration:none;
+  max-width:calc(100vw - 24px);
+}
+.skip-links a:focus{ top:12px; }
+
+a{ color:inherit; }
+
+/* ── top bar ─────────────────────────────────────────────── */
+.topbar{
+  position:fixed; inset:0 0 auto 0; z-index:60;
+  display:flex; align-items:center; gap:18px;
+  padding:16px var(--pad);
+  background:linear-gradient(to bottom, rgba(33,17,11,.82), rgba(33,17,11,0));
+}
+.wordmark{ text-decoration:none; display:flex; flex-direction:column; line-height:1.1; }
+.wordmark b{ font-family:var(--serif); font-weight:300; font-size:23px; letter-spacing:.5px; }
+.wordmark span{ font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--sand-dim); margin-top:3px; }
+.topbar nav{ margin-left:auto; display:flex; align-items:center; gap:22px; }
+.topbar nav a{
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(246,228,216,.72); text-decoration:none; transition:color .3s var(--ease);
+}
+.topbar nav a:hover{ color:var(--flame); }
+
+.btn-ghost{
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  padding:11px 20px; border:1px solid rgba(246,228,216,.3); border-radius:999px;
+  text-decoration:none; white-space:nowrap; transition:all .3s var(--ease);
+}
+.btn-ghost:hover{ background:var(--flame); color:var(--on-flame); border-color:var(--flame); }
+
+.btn-solid{
+  display:inline-block; appearance:none; cursor:pointer; border:0;
+  background:var(--flame); color:var(--on-flame); text-decoration:none;
+  padding:15px 30px; border-radius:999px;
+  font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:600;
+  font-family:var(--sans);
+  transition:background .3s var(--ease);
+}
+.btn-solid:hover{ background:var(--flame-lo); }
+
+/* ── hero: the building ──────────────────────────────────── */
+.hero{
+  position:relative; min-height:100svh;
+  display:flex; align-items:flex-end;
+  padding:0 var(--pad) clamp(44px,7vh,80px);
+  overflow:hidden;
+}
+.hero-img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center 42%;
+}
+.hero::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(33,17,11,.88) 0%, rgba(33,17,11,.35) 42%, rgba(33,17,11,.12) 100%);
+}
+.hero-copy{ position:relative; z-index:2; max-width:var(--shell); margin:0 auto; width:100%; }
+.eyebrow{
+  font-size:10.5px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--flame); margin:0 0 14px;
+}
+.hero h1{
+  font-family:var(--serif); font-weight:300;
+  font-size:clamp(44px,8.4vw,104px); line-height:.98; margin:0 0 18px;
+}
+.hero p{
+  max-width:52ch; margin:0 0 30px;
+  font-size:clamp(15px,1.5vw,17.5px); color:rgba(246,228,216,.86);
+}
+.hero-actions{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; }
+.hero-figs{
+  display:flex; gap:clamp(26px,5vw,64px); flex-wrap:wrap;
+  margin-top:clamp(30px,5vh,52px); padding-top:24px;
+  border-top:1px solid rgba(246,228,216,.18);
+}
+.hero-figs div span{
+  display:block; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(246,228,216,.56); margin-bottom:7px;
+}
+.hero-figs div b{ font-family:var(--serif); font-weight:400; font-size:clamp(22px,2.6vw,30px); }
+
+/* ── picker ──────────────────────────────────────────────── */
+.picker{ padding:clamp(56px,9vh,104px) var(--pad); }
+.wrap{ max-width:var(--shell); margin:0 auto; }
+
+.sec-head{ margin-bottom:clamp(26px,4vh,44px); }
+.sec-head h2{
+  font-family:var(--serif); font-weight:300;
+  font-size:clamp(30px,4.4vw,52px); line-height:1.08; margin:0 0 12px;
+}
+.sec-head p{ margin:0; max-width:58ch; color:rgba(246,228,216,.78); font-size:15px; }
+
+.picker-grid{ display:grid; grid-template-columns:1fr; gap:26px; }
+@media (min-width: 1040px){
+  .picker-grid{ grid-template-columns:1fr 322px; align-items:start; gap:34px; }
+}
+
+.stage{
+  position:relative; border:1px solid var(--ink-line); border-radius:3px;
+  overflow:hidden; background:var(--ink-soft);
+}
+.stage svg{ display:block; width:100%; height:auto; }
+
+/* the shapes */
+.unit-shape{
+  fill:transparent; stroke:transparent; stroke-width:4;
+  cursor:pointer; transition:fill .18s var(--ease), stroke .18s var(--ease);
+}
+.unit-shape:focus{ outline:none; }
+.unit-shape.is-available:hover,
+.unit-shape.is-available.is-active{ fill:rgba(254,77,3,.40); stroke:var(--flame); }
+.unit-shape.is-reserved:hover,
+.unit-shape.is-reserved.is-active{ fill:rgba(255,148,120,.34); stroke:var(--alert); }
+.unit-shape.is-sold:hover,
+.unit-shape.is-sold.is-active{ fill:rgba(163,87,53,.36); stroke:var(--edge); }
+.unit-g:focus-visible .unit-shape{ fill:rgba(254,77,3,.40); stroke:var(--flame); }
+/* a dim wash over everything already taken, always on, so the plate reads at a glance */
+.unit-shape.taken-wash{ fill:rgba(26,10,3,.34); pointer-events:none; }
+.leader{ stroke:var(--flame); stroke-width:3; opacity:0; transition:opacity .18s; }
+.leader.on{ opacity:.85; }
+
+/* ── the card ────────────────────────────────────────────── */
+.card{
+  border:1px solid var(--ink-line); border-radius:3px;
+  background:var(--ink-soft); padding:22px 22px 24px;
+  position:sticky; top:92px;
+}
+.card .empty{ color:var(--sand-dim); font-size:14px; margin:0; }
+.card h3{
+  font-family:var(--serif); font-weight:400; font-size:30px;
+  margin:0 0 2px; line-height:1.1;
+}
+.card .sub{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--sand-dim); margin:0 0 16px; }
+.facts{ list-style:none; margin:0 0 18px; padding:0; }
+.facts li{ display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-bottom:1px solid rgba(246,228,216,.08); font-size:14px; }
+.facts li span{ color:var(--sand-dim); }
+.price{ font-family:var(--serif); font-size:27px; margin:0 0 4px; }
+.card .btn-solid{ width:100%; text-align:center; margin-top:14px; }
+
+.tag{
+  display:inline-block; font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  padding:4px 11px; border-radius:999px; font-weight:600; margin-bottom:14px;
+}
+.tag.available{ background:var(--flame); color:var(--on-flame); }
+.tag.reserved { background:var(--alert); color:var(--on-flame); }
+.tag.sold     { background:var(--edge);  color:var(--on-flame); }
+
+.alts{ margin:16px 0 0; padding:14px 0 0; border-top:1px solid rgba(246,228,216,.12); }
+.alts p{ margin:0 0 9px; font-size:12px; color:var(--sand-dim); }
+.alts a{
+  display:inline-block; margin:0 7px 7px 0; padding:6px 12px;
+  border:1px solid var(--edge); border-radius:999px;
+  font-size:12px; text-decoration:none; transition:all .25s var(--ease);
+}
+.alts a:hover{ border-color:var(--flame); color:var(--flame); }
+
+/* ── floor strip, the phone's way in ─────────────────────── */
+.floors{ display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 0; }
+.floors button{
+  min-height:44px; min-width:44px; padding:0 16px;
+  background:transparent; color:var(--sand); cursor:pointer;
+  border:1px solid var(--ink-line); border-radius:999px;
+  font-family:var(--sans); font-size:12px; letter-spacing:.1em;
+  transition:all .25s var(--ease);
+}
+.floors button:hover{ border-color:var(--flame); color:var(--flame); }
+.floors button[aria-pressed="true"]{ background:var(--flame); border-color:var(--flame); color:var(--on-flame); font-weight:600; }
+
+/* ── table ───────────────────────────────────────────────── */
+.listing{ padding:0 var(--pad) clamp(60px,9vh,110px); }
+.filters{ display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin:0 0 20px; }
+.filters label{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--sand-dim); }
+.filters select{
+  background:var(--ink-soft); color:var(--bone); font-family:var(--sans); font-size:14px;
+  border:1px solid var(--edge); border-radius:2px; padding:9px 12px; min-height:44px;
+}
+.count{ margin-left:auto; font-size:13px; color:var(--sand-dim); }
+
+.tablewrap{ overflow-x:auto; border:1px solid var(--ink-line); border-radius:3px; }
+table{ width:100%; border-collapse:collapse; min-width:720px; }
+th{
+  text-align:left; font-weight:500; font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--sand-dim); padding:15px 14px 11px; border-bottom:1px solid var(--ink-line); white-space:nowrap;
+}
+td{ padding:14px; border-bottom:1px solid rgba(246,228,216,.07); font-size:14.5px; vertical-align:middle; }
+tbody tr:last-child td{ border-bottom:0; }
+tbody tr.taken td{ opacity:.62; }
+tbody tr:hover td{ background:rgba(246,228,216,.04); }
+td a{ color:var(--flame); text-decoration:none; font-weight:500; }
+td a:hover{ text-decoration:underline; }
+.st{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.st.available{ color:var(--flame); }
+.st.reserved { color:var(--alert); }
+.st.sold     { color:var(--sand-dim); }
+
+/* A link in a table row is a tap target like any other: on a phone it gets the
+   full 44px, not the height of its own text. */
+@media (pointer: coarse), (max-width: 760px){
+  td a{
+    display:inline-flex; align-items:center; min-height:44px; padding:0 14px;
+    border:1px solid var(--edge); border-radius:999px;
+  }
+  td a:hover{ border-color:var(--flame); text-decoration:none; }
+}
+
+@media (max-width: 760px){
+  table{ min-width:0; }
+  thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  tbody tr{ display:block; border:1px solid var(--ink-line); border-radius:3px; margin-bottom:12px; background:var(--ink-soft); }
+  td{ display:grid; grid-template-columns:96px 1fr; gap:12px; border-bottom:0; padding:9px 14px; }
+  td + td{ border-top:1px solid rgba(255,255,255,.04); }
+  td::before{ content:attr(data-l); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--sand-dim); padding-top:3px; }
+}
+
+/* ── footer ──────────────────────────────────────────────── */
+.foot{
+  padding:34px var(--pad) 44px; border-top:1px solid var(--ink-line);
+  font-size:12.5px; color:rgba(246,228,216,.56);
+}
+.foot .wrap{ display:flex; flex-wrap:wrap; gap:14px 30px; align-items:baseline; }
+.foot a{ color:rgba(246,228,216,.74); }
+
+.demo-notice{
+  border-top:1px solid rgba(254,77,3,.32); background:rgba(254,77,3,.07);
+  padding:clamp(26px,4vh,42px) var(--pad);
+}
+.demo-badge{
+  display:inline-block; background:var(--flame); color:var(--on-flame);
+  font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+  padding:5px 12px; border-radius:999px; margin-bottom:12px;
+}
+.demo-notice p{ margin:0; max-width:76ch; font-size:13.5px; color:rgba(246,228,216,.74); }
+
+/* ── small screens ───────────────────────────────────────────
+   The bar is fixed, so an anchor jump would otherwise land the
+   heading underneath it. scroll-margin keeps the section clear,
+   and the bar itself is kept to one line so it stays shallow. */
+#pick, #table{ scroll-margin-top:96px; }
+
+@media (max-width: 620px){
+  .topbar{ padding:11px 16px; gap:12px; }
+  .wordmark b{ font-size:19px; white-space:nowrap; }
+  .wordmark span{ font-size:8.5px; letter-spacing:.2em; }
+  .topbar nav{ gap:12px; }
+  .topbar nav a:not(.btn-ghost){ display:none; }   /* the page is one scroll; the link is noise */
+  .btn-ghost{ padding:9px 14px; font-size:10px; }
+  #pick, #table{ scroll-margin-top:72px; }
+  .hero{ min-height:92svh; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}

@@ -483,9 +483,50 @@
     });
   });
 
+  /* ── Arriving from the building picker ───────────────────────
+     index.html sends ?unit=3C (this layout's own film) or
+     ?type=T2 (someone looking at a different layout who still
+     wants to see the plan). Both are read here so a link from
+     the picker lands on the right thing. */
+  const qs = new URLSearchParams(location.search);
+  const fromUnit = qs.get('unit');
+  const fromType = qs.get('type') || (fromUnit && fromUnit.match(/^PH/i) ? 'PH' : null);
+
+  if (fromType) {
+    const wanted = { T1: 'tab-t1', T2: 'tab-t2', T3: 'tab-t3', PH: 'tab-pt' }[fromType.toUpperCase()];
+    const tab = wanted && document.getElementById(wanted);
+    if (tab) showPlan(tab);
+  }
+
+  if (fromUnit) {
+    /* A quiet line under the top bar, not a banner across the film: it says
+       which residence you came from and gives the way back, and that is all. */
+    const bar = document.getElementById('topbar');
+    if (bar) {
+      const strip = document.createElement('div');
+      strip.className = 'from-unit';
+      const back = document.createElement('a');
+      back.href = 'index.html#pick';
+      back.textContent = '← All residences';
+      const label = document.createElement('span');
+      /* textContent, never innerHTML: this string came out of the address bar. */
+      label.textContent = 'Viewing ' + fromUnit;
+      strip.appendChild(back);
+      strip.appendChild(label);
+      bar.insertAdjacentElement('afterend', strip);
+    }
+  }
+
   /* ── Enquiry form ────────────────────────────────────────── */
   const form = document.getElementById('enquiryForm');
   const note = document.getElementById('formNote');
+
+  /* Carry the residence into the enquiry, so a lead is never just "someone
+     asked about the project". */
+  if (fromUnit) {
+    const msg = document.getElementById('f-msg');
+    if (msg && !msg.value) msg.value = 'Enquiring about residence ' + fromUnit + '. ';
+  }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('f-name'), email = document.getElementById('f-email');
