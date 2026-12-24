@@ -71,7 +71,7 @@ perspective view does not have that — the near side stands taller:
 
 ```
 left  edge, floor to floor:  139, 132, 137, 136, 149
-right edge, floor to floor:  175, 152, 182, 159, 163
+right edge, floor to floor:  159, 182, 170, 159, 163
 ```
 
 So every line now carries its own two endpoints, set over the image in
