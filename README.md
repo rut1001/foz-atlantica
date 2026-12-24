@@ -61,12 +61,22 @@ Change `filmType` and the routing follows; nothing else needs touching.
 the facade render. Image and shapes are in one SVG with the image's own viewBox, so
 they cannot drift apart however the page is sized.
 
-**The grid under those polygons was measured, not drawn by eye.** Four stone piers
-were found as brightness peaks along two mid-floor bands; the remaining five come
-from a projective series fitted to those four, which reproduces all four within
-three pixels. The floor slabs are not horizontal — the camera is slightly off-axis —
-so every y is a function of x. The first attempt used flat lines and the overlay
-check showed them walking off the slabs across the facade.
+**The grid under those polygons was found in three passes, and the last one was
+by hand.** Four stone piers came out as brightness peaks along two mid-floor
+bands, and the other five from a projective series fitted to those four. The
+floor lines went through two wrong models before the right one: flat lines
+first, which walked off the slabs across the facade, then one shared slope,
+which looked close but forces identical floor heights at both ends. A
+perspective view does not have that — the near side stands taller:
+
+```
+left  edge, floor to floor:  139, 132, 137, 136, 149
+right edge, floor to floor:  175, 152, 182, 159, 163
+```
+
+So every line now carries its own two endpoints, set over the image in
+`tools/grid.html`. No edge detector was going to find that through the sun
+flare on the left; the last pass was a person looking at the building.
 
 Behaviour worth keeping: a 200ms delay before the card switches, so moving the
 pointer towards the card does not drag the selection through every unit on the way;

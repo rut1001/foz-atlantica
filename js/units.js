@@ -1,20 +1,26 @@
 /* ============================================================
    Foz Atlântica — the 28 residences
    ------------------------------------------------------------
-   Generated, not hand-typed. `shape` is a polygon in the
-   original pixels of the facade render (2688x1520), so the SVG
-   and the image cannot drift apart.
+   Generated. `shape` is a polygon in the original pixels of the
+   facade render (2688x1520), so the SVG and the image cannot
+   drift apart.
 
-   The grid was measured, not eyeballed: four stone piers were
-   found by brightness peaks across two mid-floor bands, the
-   other five come from a projective series fitted to those four
-   (within 3px on all four), and the slabs slope with the camera,
-   so every y is a function of x.
+   The grid was calibrated by hand in tools/grid.html, over the
+   image. Each floor line carries its OWN two endpoints, because
+   the camera is off-axis and the floors stand taller on the near
+   side than the far one:
+
+     left  edge, floor to floor:  139, 132, 137, 136, 149
+     right edge, floor to floor:  175, 152, 182, 159, 163
+
+   An earlier version used one shared slope for every line. That
+   forces identical floor heights at both ends, which is wrong
+   for a perspective view, and it showed: the lower lines walked
+   off their slabs across the facade.
 
    INVENTED, like every figure on this site: which unit is which
-   type, per-unit areas and prices, and which units are held
-   back. The totals are the one thing that is not free — they
-   match the table on the residence page:
+   type, per-unit areas and prices, and which are held back. The
+   totals match the table on the residence page:
      T1 6 of 8,  T2 9 of 12,  T3 4 of 6,  PH 2 of 2
    ============================================================ */
 window.FA_UNITS = {
@@ -93,19 +99,19 @@ window.FA_UNITS = {
    "shape": [
     [
      375,
-     358
+     399
     ],
     [
      1240,
-     317
+     334
     ],
     [
      1240,
-     477
+     488
     ],
     [
      375,
-     518
+     538
     ]
    ]
   },
@@ -123,11 +129,11 @@ window.FA_UNITS = {
    "shape": [
     [
      1240,
-     317
+     334
     ],
     [
      2395,
-     262
+     247
     ],
     [
      2395,
@@ -135,7 +141,7 @@ window.FA_UNITS = {
     ],
     [
      1240,
-     477
+     488
     ]
    ]
   },
@@ -153,11 +159,11 @@ window.FA_UNITS = {
    "shape": [
     [
      375,
-     518
+     538
     ],
     [
      753,
-     500
+     516
     ],
     [
      753,
@@ -183,11 +189,11 @@ window.FA_UNITS = {
    "shape": [
     [
      753,
-     500
+     516
     ],
     [
      1240,
-     477
+     488
     ],
     [
      1240,
@@ -213,11 +219,11 @@ window.FA_UNITS = {
    "shape": [
     [
      1240,
-     477
+     488
     ],
     [
      1504,
-     464
+     473
     ],
     [
      1504,
@@ -243,11 +249,11 @@ window.FA_UNITS = {
    "shape": [
     [
      1504,
-     464
+     473
     ],
     [
      1784,
-     451
+     457
     ],
     [
      1784,
@@ -273,11 +279,11 @@ window.FA_UNITS = {
    "shape": [
     [
      1784,
-     451
+     457
     ],
     [
      2080,
-     437
+     440
     ],
     [
      2080,
@@ -303,7 +309,7 @@ window.FA_UNITS = {
    "shape": [
     [
      2080,
-     437
+     440
     ],
     [
      2395,
@@ -341,11 +347,11 @@ window.FA_UNITS = {
     ],
     [
      753,
-     823
+     797
     ],
     [
      375,
-     841
+     807
     ]
    ]
   },
@@ -371,11 +377,11 @@ window.FA_UNITS = {
     ],
     [
      1240,
-     800
+     785
     ],
     [
      753,
-     823
+     797
     ]
    ]
   },
@@ -401,11 +407,11 @@ window.FA_UNITS = {
     ],
     [
      1504,
-     787
+     778
     ],
     [
      1240,
-     800
+     785
     ]
    ]
   },
@@ -431,11 +437,11 @@ window.FA_UNITS = {
     ],
     [
      1784,
-     774
+     771
     ],
     [
      1504,
-     787
+     778
     ]
    ]
   },
@@ -461,11 +467,11 @@ window.FA_UNITS = {
     ],
     [
      2080,
-     760
+     764
     ],
     [
      1784,
-     774
+     771
     ]
    ]
   },
@@ -491,11 +497,11 @@ window.FA_UNITS = {
     ],
     [
      2395,
-     745
+     756
     ],
     [
      2080,
-     760
+     764
     ]
    ]
   },
@@ -513,19 +519,19 @@ window.FA_UNITS = {
    "shape": [
     [
      375,
-     841
+     807
     ],
     [
      753,
-     823
+     797
     ],
     [
      753,
-     993
+     938
     ],
     [
      375,
-     1011
+     943
     ]
    ]
   },
@@ -543,19 +549,19 @@ window.FA_UNITS = {
    "shape": [
     [
      753,
-     823
+     797
     ],
     [
      990,
-     812
+     791
     ],
     [
      990,
-     982
+     934
     ],
     [
      753,
-     993
+     938
     ]
    ]
   },
@@ -573,19 +579,19 @@ window.FA_UNITS = {
    "shape": [
     [
      990,
-     812
+     791
     ],
     [
      1240,
-     800
+     785
     ],
     [
      1240,
-     970
+     931
     ],
     [
      990,
-     982
+     934
     ]
    ]
   },
@@ -603,19 +609,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1240,
-     800
+     785
     ],
     [
      1504,
-     787
+     778
     ],
     [
      1504,
-     957
+     927
     ],
     [
      1240,
-     970
+     931
     ]
    ]
   },
@@ -633,19 +639,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1504,
-     787
+     778
     ],
     [
      1784,
-     774
+     771
     ],
     [
      1784,
-     944
+     923
     ],
     [
      1504,
-     957
+     927
     ]
    ]
   },
@@ -663,19 +669,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1784,
-     774
+     771
     ],
     [
      2080,
-     760
+     764
     ],
     [
      2080,
-     930
+     919
     ],
     [
      1784,
-     944
+     923
     ]
    ]
   },
@@ -693,11 +699,11 @@ window.FA_UNITS = {
    "shape": [
     [
      2080,
-     760
+     764
     ],
     [
      2395,
-     745
+     756
     ],
     [
      2395,
@@ -705,7 +711,7 @@ window.FA_UNITS = {
     ],
     [
      2080,
-     930
+     919
     ]
    ]
   },
@@ -723,19 +729,19 @@ window.FA_UNITS = {
    "shape": [
     [
      375,
-     1011
+     943
     ],
     [
      753,
-     993
+     938
     ],
     [
      753,
-     1141
+     1089
     ],
     [
      375,
-     1159
+     1092
     ]
    ]
   },
@@ -753,19 +759,19 @@ window.FA_UNITS = {
    "shape": [
     [
      753,
-     993
+     938
     ],
     [
      990,
-     982
+     934
     ],
     [
      990,
-     1130
+     1088
     ],
     [
      753,
-     1141
+     1089
     ]
    ]
   },
@@ -783,19 +789,19 @@ window.FA_UNITS = {
    "shape": [
     [
      990,
-     982
+     934
     ],
     [
      1240,
-     970
+     931
     ],
     [
      1240,
-     1118
+     1086
     ],
     [
      990,
-     1130
+     1088
     ]
    ]
   },
@@ -813,19 +819,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1240,
-     970
+     931
     ],
     [
      1504,
-     957
+     927
     ],
     [
      1504,
-     1105
+     1084
     ],
     [
      1240,
-     1118
+     1086
     ]
    ]
   },
@@ -843,19 +849,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1504,
-     957
+     927
     ],
     [
      1784,
-     944
+     923
     ],
     [
      1784,
-     1092
+     1082
     ],
     [
      1504,
-     1105
+     1084
     ]
    ]
   },
@@ -873,19 +879,19 @@ window.FA_UNITS = {
    "shape": [
     [
      1784,
-     944
+     923
     ],
     [
      2080,
-     930
+     919
     ],
     [
      2080,
-     1078
+     1080
     ],
     [
      1784,
-     1092
+     1082
     ]
    ]
   },
@@ -903,7 +909,7 @@ window.FA_UNITS = {
    "shape": [
     [
      2080,
-     930
+     919
     ],
     [
      2395,
@@ -911,11 +917,11 @@ window.FA_UNITS = {
     ],
     [
      2395,
-     1063
+     1078
     ],
     [
      2080,
-     1078
+     1080
     ]
    ]
   }

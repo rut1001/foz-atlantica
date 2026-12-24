@@ -16,22 +16,22 @@
   var W = 2688, H = 1520;
 
   /* What is live now, so the tool opens on it rather than on nothing.
-     floors: one entry per line, [yLeft, yRight] at xLeft and xRight below.
-     piers:  x of each vertical, nine of them for eight bays. */
-  var LIVE_SLOPE = -0.048, LIVE_XREF = 760;
-  var LIVE_FLOORS_AT_XREF = [340, 500, 652, 823, 993, 1141];
-  var LIVE_PIERS = [375, 528, 753, 990, 1240, 1504, 1784, 2080, 2395];
+     floors: one entry per line, [yLeft, yRight] at xL and xR.
+     piers:  x of each vertical, nine of them for eight bays.
+     These were set by hand in this very page; there is no slope constant any
+     more, because one shared slope forces equal floor heights at both ends and
+     a perspective view does not have that. */
+  var LIVE = {
+    xL: 375,
+    xR: 2395,
+    floors: [[399,247], [538,422], [670,574], [807,756], [943,915], [1092,1078]],
+    piers: [375, 528, 753, 990, 1240, 1504, 1784, 2080, 2395]
+  };
 
   function liveState() {
-    var xL = LIVE_PIERS[0], xR = LIVE_PIERS[LIVE_PIERS.length - 1];
-    return {
-      xL: xL, xR: xR,
-      floors: LIVE_FLOORS_AT_XREF.map(function (y0) {
-        return [Math.round(y0 + LIVE_SLOPE * (xL - LIVE_XREF)),
-                Math.round(y0 + LIVE_SLOPE * (xR - LIVE_XREF))];
-      }),
-      piers: LIVE_PIERS.slice()
-    };
+    return { xL: LIVE.xL, xR: LIVE.xR,
+             floors: LIVE.floors.map(function (f) { return f.slice(); }),
+             piers: LIVE.piers.slice() };
   }
 
   var S = liveState();
