@@ -74,6 +74,21 @@ the card sits beside the building and never over it; a taken residence offers th
 nearest available ones of its type instead of being a dead end; status is text as
 well as colour; floors are also buttons, because a floor band is far too thin to tap.
 
+### Moving the grid by hand
+
+`tools/grid.html` is a calibration page, not part of the site. It shows the
+facade with every floor line and bay line as a draggable handle, the 28 cells
+shaded live underneath, and the resulting numbers in a box ready to copy.
+
+**Each floor line has its own two endpoints**, left and right, rather than one
+shared slope. The camera is off-axis: a line placed correctly at one end is
+about a hundred pixels out at the other, and only separate ends can follow that.
+Arrow keys nudge a handle by one pixel, Shift+arrow by ten, so a line can be set
+exactly without a steady hand.
+
+Paste what it copies back into the chat and the picker is rebuilt from it. The
+page is `noindex` and writes nothing.
+
 ### Changing a residence
 
 Everything is data. To mark 2D reserved, edit that unit's `status` in `js/units.js`

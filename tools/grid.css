@@ -1,0 +1,99 @@
+/* ============================================================
+   Grid calibration — a build tool, not part of the site.
+   Lets the floor lines and bay verticals be dragged onto the
+   building by hand, because the camera is off-axis and a line
+   that is right at one end is wrong at the other.
+   ============================================================ */
+
+:root{
+  --ink:#21110B; --ink-soft:#341C11; --ink-line:#532C1B; --edge:#A35735;
+  --bone:#F6E4D8; --sand-dim:#C48B67;
+  --flame:#FE4D03; --flame-lo:#E24301; --on-flame:#1A0A03; --cyan:#19C2FF;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--ink); color:var(--bone); font-family:var(--sans); font-size:14px; }
+
+.bar{
+  display:flex; align-items:center; gap:16px; padding:14px 20px;
+  background:var(--ink-soft); border-bottom:1px solid var(--ink-line);
+  position:sticky; top:0; z-index:10;
+}
+.mark{ font-family:var(--serif); font-size:20px; }
+.bar-title{
+  font-size:10px; letter-spacing:2.2px; text-transform:uppercase; color:var(--sand-dim);
+  padding-left:16px; border-left:1px solid var(--ink-line);
+}
+.hint{ margin-left:auto; font-size:12px; color:var(--sand-dim); }
+
+main{ display:grid; grid-template-columns:1fr 330px; gap:0; align-items:start; }
+@media (max-width:1000px){ main{ grid-template-columns:1fr; } }
+
+.stagewrap{ padding:18px; }
+svg{ display:block; width:100%; height:auto; background:#000; border:1px solid var(--ink-line); }
+svg:focus{ outline:none; }
+
+/* cells */
+.cell{ fill:rgba(254,77,3,.22); stroke:rgba(255,255,255,.55); stroke-width:2; pointer-events:none; }
+.cell.alt{ fill:rgba(25,194,255,.20); }
+.clabel{ fill:#fff; font:600 30px var(--sans); pointer-events:none; paint-order:stroke;
+         stroke:rgba(0,0,0,.65); stroke-width:5px; }
+
+/* lines */
+.fline{ stroke:var(--flame); stroke-width:6; }
+.pline{ stroke:rgba(254,77,3,.55); stroke-width:4; }
+
+/* handles */
+.h{ cursor:grab; }
+.h circle{ fill:var(--flame); stroke:#fff; stroke-width:4; }
+/* r is set as an attribute in grid.js, not here: CSS geometry properties
+   are not supported everywhere, and a handle with no radius cannot be
+   grabbed at all. */
+.h.pier circle{ fill:var(--cyan); }
+.h:hover circle, .h.on circle{ fill:#fff; stroke:var(--flame); }
+.h:focus{ outline:none; }
+.h:focus circle{ fill:#fff; stroke:var(--flame); stroke-width:7; }
+.h.dragging{ cursor:grabbing; }
+
+/* panel */
+.panel{
+  border-left:1px solid var(--ink-line); background:var(--ink-soft);
+  padding:4px 18px 28px; min-height:100vh;
+}
+.panel section{ padding:18px 0; border-bottom:1px solid var(--ink-line); }
+.panel section:last-child{ border-bottom:0; }
+.panel h2{ font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--sand-dim); margin:0 0 8px; }
+.note{ font-size:12px; line-height:1.5; color:var(--sand-dim); margin:0 0 12px; }
+
+.rowlist{ display:flex; flex-direction:column; gap:7px; }
+.rw{ display:grid; grid-template-columns:58px 1fr 1fr; gap:7px; align-items:center; }
+.rw b{ font-weight:500; font-size:11.5px; letter-spacing:.08em; color:var(--sand-dim); }
+.rw input{
+  width:100%; background:var(--ink); color:var(--bone); font-family:var(--sans); font-size:13px;
+  border:1px solid var(--edge); border-radius:2px; padding:7px 8px; min-height:38px;
+}
+.rw input:focus{ outline:2px solid var(--flame); outline-offset:1px; }
+
+.btnrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+button{
+  font-family:var(--sans); font-size:11px; letter-spacing:1.2px; text-transform:uppercase;
+  background:transparent; color:var(--bone); border:1px solid var(--edge);
+  border-radius:2px; padding:10px 14px; min-height:42px; cursor:pointer;
+  transition:border-color .2s, color .2s, background .2s;
+}
+button:hover{ border-color:var(--flame); color:var(--flame); }
+button.primary{ background:var(--flame); border-color:var(--flame); color:var(--on-flame); font-weight:600; }
+button.primary:hover{ background:var(--flame-lo); border-color:var(--flame-lo); color:var(--on-flame); }
+
+.check{ display:flex; align-items:center; gap:9px; font-size:13px; color:var(--bone); cursor:pointer; }
+.check input{ accent-color:var(--flame); width:18px; height:18px; }
+
+textarea{
+  width:100%; background:var(--ink); color:var(--bone); border:1px solid var(--edge);
+  border-radius:2px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px; line-height:1.5; resize:vertical;
+}
+#said{ margin:10px 0 0; min-height:17px; color:var(--flame); }
+
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }

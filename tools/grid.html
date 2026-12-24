@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid calibration — Foz Atlântica</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../css/fonts.css?v=8">
+<link rel="stylesheet" href="grid.css?v=2">
+</head>
+<body>
+
+<header class="bar">
+  <span class="mark">Foz Atlântica</span>
+  <span class="bar-title">Grid calibration</span>
+  <span class="hint" id="hint">Drag a handle. Arrow keys nudge, Shift+arrow by ten.</span>
+</header>
+
+<main>
+  <div class="stagewrap">
+    <svg id="plate" viewBox="0 0 2688 1520" tabindex="-1">
+      <image id="photo" x="0" y="0" width="2688" height="1520"></image>
+      <g id="cells"></g>
+      <g id="lines"></g>
+      <g id="handles"></g>
+    </svg>
+  </div>
+
+  <aside class="panel">
+    <section>
+      <h2>Floors</h2>
+      <p class="note">Each line has a handle at both ends, so you can set its own
+        slope. Floor 5 is the top; the last line is the ground.</p>
+      <div id="floorList" class="rowlist"></div>
+    </section>
+
+    <section>
+      <h2>Bays</h2>
+      <p class="note">Nine verticals make eight bays. Drag one, or type a number.</p>
+      <div id="pierList" class="rowlist"></div>
+      <div class="btnrow">
+        <button type="button" id="addPier">Add a bay</button>
+        <button type="button" id="delPier">Remove the last</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Show</h2>
+      <label class="check"><input type="checkbox" id="showCells" checked> Shade the 28 cells</label>
+      <label class="check"><input type="checkbox" id="showLabels" checked> Label them</label>
+    </section>
+
+    <section>
+      <h2>When it sits right</h2>
+      <p class="note">Copy this and paste it back into the chat. It is the only
+        thing I need to rebuild the picker.</p>
+      <textarea id="out" rows="7" readonly spellcheck="false"></textarea>
+      <div class="btnrow">
+        <button type="button" id="copy" class="primary">Copy the numbers</button>
+        <button type="button" id="reset">Back to what is live</button>
+      </div>
+      <p class="note" id="said"></p>
+    </section>
+  </aside>
+</main>
+
+<script src="grid.js?v=2"></script>
+</body>
+</html>
